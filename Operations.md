@@ -392,9 +392,7 @@
         <td>
             <pre>
 {
-    "action": "expire",
-    "data": {
-    }
+    "action": "expire"
 }
             </pre>
         </td>
