@@ -1,0 +1,408 @@
+# Allocating a conference
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Allocate a new conference resource, responds with conference id for the allocated resource.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /conferences/</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "last-n": Integer
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+            <pre>
+{
+    "id": String
+}
+            </pre>
+        </td>
+    </tr>    
+</table>
+
+# Endpoints
+## Allocating
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Allocate a new endpoint with endpoint id {endpointId} in the conference {conferenceId}. Responds with information used to construct an SDP offer.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /conferences/{conferenceId}/{endpointId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "allocate",
+    "bundle-transport": {
+      "ice-controlling": Boolean,
+      "ice": Boolean,
+      "dtls": Boolean
+    },
+    "audio": {
+      "relay-type": ["forwarder"|"mixed"]
+    },
+    "video": {
+      "relay-type": "forwarder"
+    },
+    "data": {
+    }
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+            <pre>
+{
+  "bundle-transport": {
+    "dtls": {
+      "setup": "actpass",
+      "type": "sha-256",
+      "hash": String
+    },
+    "ice": {
+      "ufrag": String,
+      "pwd": String,
+      "candidates": [
+        {
+          "foundation": String,
+          "component": Integer,
+          "protocol": String,
+          "priority": Long,
+          "ip": String,
+          "port": Integer,
+          "type": String,
+          "generation": Integer,
+          "network": Integer
+        }
+      ]
+    }
+  },
+  "audio": {
+    "payload-type": {
+      "id": 111,
+      "parameters": {
+        "minptime": "10",
+        "useinbandfec": "1"
+      },
+      "rtcp-fbs": [],
+      "name": "opus",
+      "clockrate": "48000",
+      "channels": "2"
+    },
+    "ssrcs": [
+      String
+    ],
+    "rtp-hdrexts": [
+      {
+        "id": 1,
+        "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
+      },
+      {
+        "id": 3,
+        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+      }
+    ]
+  },
+  "video": {
+    "payload-types": [
+      {
+        "id": 100,
+        "parameters": {},
+        "rtcp-fbs": [
+          {
+            "type": "goog-remb"
+          },
+          {
+            "type": "nack"
+          },
+          {
+            "type": "nack",
+            "subtype": "pli"
+          }
+        ],
+        "name": "VP8",
+        "clockrate": "90000"
+      },
+      {
+        "id": 96,
+        "parameters": {
+          "apt": "100"
+        },
+        "rtcp-fbs": [],
+        "name": "rtx",
+        "clockrate": "90000"
+      }
+    ],
+    "ssrcs": [
+      String
+    ],
+    "rtp-hdrexts": [
+      {
+        "id": 3,
+        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+      },
+      {
+        "id": 4,
+        "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
+      }
+    ]
+  },
+  "data": {
+    "port": 5000
+  }
+}
+            </pre>
+        </td>
+    </tr>    
+</table>
+
+## Configuring
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Configure endpoint id {endpointId} in the conference {conferenceId} based on information from the initial SDP answer from the endpoint.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /conferences/{conferenceId}/{endpointId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "configure",
+    "bundle-transport": {
+        "dtls": {
+            "setup": ["active"|"passive"],
+            "type": String,
+            "hash": String
+        },
+        "ice": {
+            "ufrag": String,
+            "pwd": String,
+            "candidates": [
+                {
+                    "foundation": String,
+                    "component": Integer,
+                    "protocol": String,
+                    "priority": Long,
+                    "ip": String,
+                    "port": Integer,
+                    "type": String,
+                    "generation": Integer,
+                    "network": Integer
+                }
+            ]
+        }
+    },
+    "audio": {
+        "payload-type": {
+            "id": 111,
+            "parameters": {
+                "minptime": "10",
+                "useinbandfec": "1"
+            },
+            "rtcp-fbs": [],
+            "name": "opus",
+            "clockrate": "48000",
+            "channels": "2"
+        },
+        "ssrcs": [
+            String
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 1,
+                "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
+            },
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            }
+        ]
+    },
+    "video": {
+        "payload-types": [
+            {
+                "id": 100,
+                "parameters": {},
+                "rtcp-fbs": [
+                    {
+                        "type": "goog-remb"
+                    },
+                    {
+                        "type": "nack"
+                    },
+                    {
+                        "type": "nack",
+                        "subtype": "pli"
+                    }
+                ],
+                "name": "VP8",
+                "clockrate": "90000"
+            },
+            {
+                "id": 96,
+                "parameters": {
+                    "apt": "100"
+                },
+                "rtcp-fbs": [],
+                "name": "rtx",
+                "clockrate": "90000"
+            }
+        ],
+        "ssrcs": [
+            String
+        ],
+        "ssrc-groups": [
+            {
+                "ssrcs": [
+                    String
+                ],
+                "semantics": ["FID"|"SIM"]
+            }
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            },
+            {
+                "id": 4,
+                "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
+            }
+        ]
+    },
+    "data": {
+        "port": 5000
+    }
+}            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+        </td>
+    </tr>    
+</table>
+
+## Reconfiguring
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Reconfigure endpoint id {endpointId} in the conference {conferenceId} adding or removing ssrcs sent from that endpoint.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /conferences/{conferenceId}/{endpointId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "reconfigure",
+    "audio": {
+        "ssrcs": [
+            String
+        ]
+    },
+    "video": {
+        "ssrcs": [
+            String
+        ],
+        "ssrc-groups": [
+            {
+                "ssrcs": [
+                    String
+                ],
+                "semantics": ["FID"|"SIM"]
+            }
+        ]
+    }
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+        </td>
+    </tr>    
+</table>
+
+## Expiring
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Delete an endpoint id {endpointId} in the conference {conferenceId}.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /conferences/{conferenceId}/{endpointId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "expire",
+    "data": {
+    }
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+        </td>
+    </tr>    
+</table>
