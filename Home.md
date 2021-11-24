@@ -8,6 +8,6 @@ Table of contents
         2. Configuring
         3. Reconfiguring
         4. Expiring
-3. Api
+3. Data channel messages
 4. Usage examples
 5. Known limitations
