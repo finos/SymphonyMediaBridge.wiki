@@ -1,7 +1,7 @@
 Table of contents
 
 1. [Overview](https://github.com/finos/SymphonyMediaBridge/wiki/Overview)
-2. Operations
+2. [Operations](https://github.com/finos/SymphonyMediaBridge/wiki/Operations)
     1. Allocating a conference
     2. Endpoints
         1. Allocating
