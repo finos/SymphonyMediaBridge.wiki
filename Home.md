@@ -36,6 +36,10 @@ The endpoint id of the audio stream currently considered as the most dominant sp
 
 Used to communicate which video stream endpoint id the client wants to "pin". Pinning means the video stream for that endpoint id will be forwarded as high quality when simulcast is used.
 
+## Video Simulcast
+
+SMB supports incoming Simulcast video streams from clients. The highest available quality layer will be forwarded for the pinned endpoint, and the lowest quality layer will be forwarded for all other endpoints. Currently only Simulcast with locally modified SDP and a SIM SSRC group is supported (SDP munging).
+
 # Table of contents
 
 1. [HTTP API](https://github.com/finos/SymphonyMediaBridge/wiki/Api)
