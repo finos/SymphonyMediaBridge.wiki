@@ -1,4 +1,6 @@
-# Allocating a conference
+Configuring SMB is done through a HTTP api on localhost port 8080. The port number can be changed in the configuration file.
+
+## Allocate conference
 
 <table>
     <tr>
@@ -36,8 +38,7 @@
     </tr>    
 </table>
 
-# Endpoints
-## Allocating
+## Allocate endpoint
 
 <table>
     <tr>
@@ -184,7 +185,7 @@
     </tr>    
 </table>
 
-## Configuring
+## Configure endpoint
 
 <table>
     <tr>
@@ -321,7 +322,7 @@
     </tr>    
 </table>
 
-## Reconfiguring
+## Reconfigure endpoint
 
 <table>
     <tr>
@@ -372,7 +373,7 @@
     </tr>    
 </table>
 
-## Expiring
+## Expire endpoint
 
 <table>
     <tr>
