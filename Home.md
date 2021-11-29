@@ -40,17 +40,4 @@ Used to communicate which video stream endpoint id the client wants to "pin". Pi
 
 SMB supports incoming Simulcast video streams from clients. The highest available quality layer will be forwarded for the pinned endpoint, and the lowest quality layer will be forwarded for all other endpoints. Currently only Simulcast with locally modified SDP and a SIM SSRC group is supported (SDP munging).
 
-# Table of contents
-
-1. [HTTP API](https://github.com/finos/SymphonyMediaBridge/wiki/Api)
-    1. [Allocating a conference](https://github.com/finos/SymphonyMediaBridge/wiki/Api#allocating-a-conference)
-    2. [Endpoints](https://github.com/finos/SymphonyMediaBridge/wiki/Api#endpoints)
-        1. [Allocating](https://github.com/finos/SymphonyMediaBridge/wiki/Api#allocating)
-        2. [Configuring](https://github.com/finos/SymphonyMediaBridge/wiki/Api#configuring)
-        3. [Reconfiguring](https://github.com/finos/SymphonyMediaBridge/wiki/Api#reconfiguring)
-        4. [Expiring](https://github.com/finos/SymphonyMediaBridge/wiki/Api#expiring)
-2. Data channel messages
-3. Usage examples
-4. Known limitations
-
 
