@@ -1,5 +1,3 @@
-# Usage overview
-
 ## Allocating and configuring resources
 
 Allocating and configuring resources on Symphony Media Bridge (SMB) is done through a HTTP api on localhost port 8080. The port used is configurable.
