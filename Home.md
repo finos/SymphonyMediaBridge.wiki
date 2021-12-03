@@ -20,7 +20,7 @@ After setup, a client can reconfigure its endpoint (enabling or disabling audio 
 
 ## Data channel communication
 
-When media is flowing between a client and an SMB endpoint, the client and SMB can can communicate using data channel messages. Data channel messages are sent in a JSON format. The different types of messages are:
+When media is flowing between a client and an SMB endpoint, the client and SMB can communicate using data channel messages. Data channel messages are sent in a JSON format. The different types of messages are:
 
 ### LastN (sent from SMB to a client)
 
