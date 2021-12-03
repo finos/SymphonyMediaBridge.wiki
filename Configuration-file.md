@@ -34,3 +34,6 @@ Available configuration file (config.json) parameters with default values:
     }
 }
 ```
+
+## IPv6
+SMB supports IPv6 and will present IPv6 candidates in the SDP if configured. The local IPv6 addresses are automatically identified and since those are usually the same as the public IPv6, there is no need to configire publicIpv6.
