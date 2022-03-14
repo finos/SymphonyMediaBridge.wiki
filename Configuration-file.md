@@ -42,3 +42,5 @@ SMB supports IPv6 and will present IPv6 candidates in the SDP if configured. The
 ## High capacity
 More capacity is achieved by increasing available CPU cores. There is also a limitation on how much a single UDP socket can handle so you have to increase the number of ports that SMB uses when connecting participants. The config ice.sharedPorts sets the number of ports to open, starting with the port number in ice.sharedPort. Typically, you will saturate a single port at about 800Mbps, which is of course varying number of participants depending on what those send and how big the meetings are.
 At some point you will also saturate your NIC, regardless of the number of ports used by SMB.
+
+Logging consumes cpu and disk. In high capacity scenarios, you may want to limit logging to warning level.
