@@ -1,3 +1,11 @@
+## Pivotal features
+SMB performs a number of expected and necessary tasks of an SFU and to some extent MCU. But there are a few things that deserves some attention.
+* Hybrid meetings with both SFU and MCU participants
+* Very large meeting support without reconfiguring clients repeatedly.
+* Accurate, efficient and reliable bandwidth estimation for client uplinks to serve people working on limited networks.
+* Fairly clever client downlink bandwith estimation that is used to control meeting video and screen share quality enabling people at lower bandwidth to participate in the meeting.
+* Highly efficient internal load balancing using a few wait-free concurrent data structures.
+
 ## Allocating and configuring resources
 
 Allocating and configuring resources on Symphony Media Bridge (SMB) is done through a HTTP api on localhost port 8080. The port used is configurable.
