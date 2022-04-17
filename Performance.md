@@ -18,6 +18,6 @@ This machine will entail that the worker thread count increases from 3 to 7. The
 However, it is important to recognise that this puts further strain on the NIC. 10Gbps NIC is required.
 You must also configure the SMB with at least 2, preferably more UDP ports. Otherwise, the socket will not be able to cope with the load and you suffer packet loss before you saturate cpu.
 
-##Benchmarking
+## Benchmarking
 If you have a system that can put sufficent load on SMB, you can monitor SMB health by accessing the local stats endpoint at http://localhost:8080/stats.
 There are metrics about bitrates, packet rates and cpu. Specifically, the worker thread cpu can indicate when you are close to saturating the capacity. The engine thread cpu is also of importance. If you run out of it, SMB can no longer handle the forwarding and mixing throughput.
