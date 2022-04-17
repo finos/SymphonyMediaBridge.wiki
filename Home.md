@@ -1,5 +1,5 @@
 ## Pivotal features
-SMB performs a number of expected and necessary tasks of an SFU and to some extent MCU. But there are a few things that deserves some attention.
+SMB performs a number of expected and necessary tasks of an SFU and to some extent MCU. But there are a few things that deserve some attention.
 * Hybrid meetings with both SFU and MCU participants
 * Very large meeting support without reconfiguring clients repeatedly.
 * Accurate, efficient and reliable bandwidth estimation for client uplinks to serve people working on limited networks.
