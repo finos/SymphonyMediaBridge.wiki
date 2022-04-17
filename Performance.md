@@ -6,3 +6,7 @@ Load is also reduced significantly if few people send video.
 
 ## Benchmarks on 4-core Intel Xeon Cascade Lake
 About **325** people could be supported in full audio video meetings in worst scenario where meetings are at least lastN+1 persons.
+For 1-1 calls, SMB could support at least 400 people (200 calls).
+If you reduce the number of video channels into the meeting the number of people supported grows. For audio only calls the capacity doubles at least.
+
+For screen share sessions with audio only, the limit is around 500+ people if the meetings are larger. For many 1-1 call session with screensharing the inbound video load will put a limit at 500.
