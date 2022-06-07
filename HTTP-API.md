@@ -408,6 +408,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
 
 ## Allocate barbell leg (DRAFT)
 A 2-way barbell leg can be setup between two SMBs. This can be used to create larger conference or multi location conference to facilitate lower delay on average. There is an allocation step, and a configuration step in the same manner as for channels.
+There is a small difference between endpoint allocation when it comes to video. An endpoint will only receive a selected video stream per participant and an rtc feedback stream in addition to that. The barbell endpoint can receive multicast and RTX for the participants. The dominant speaker may send low, medium and high res video streams. The others may send medium and low resolution to allow the receiving SMB to select lower resolution in case the clients' downlinks are limited.
 
 
 <table>
@@ -440,104 +441,115 @@ A 2-way barbell leg can be setup between two SMBs. This can be used to create la
         <td>Response</td>
         <td>200 OK<pre>
 {
-  "bundle-transport": {
-    "dtls": {
-      "setup": "actpass",
-      "type": "sha-256",
-      "hash": String
-    },
-    "ice": {
-      "ufrag": String,
-      "pwd": String,
-      "candidates": [
-        {
-          "foundation": String,
-          "component": Integer,
-          "protocol": String,
-          "priority": Long,
-          "ip": String,
-          "port": Integer,
-          "type": String,
-          "generation": Integer,
-          "network": Integer
-        }
-      ]
-    }
-  },
-  "audio": {
-    "payload-type": {
-      "id": 111,
-      "parameters": {
-        "minptime": "10",
-        "useinbandfec": "1"
-      },
-      "rtcp-fbs": [],
-      "name": "opus",
-      "clockrate": "48000",
-      "channels": "2"
-    },
-    "ssrcs": [
-      String
-    ],
-    "rtp-hdrexts": [
-      {
-        "id": 1,
-        "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
-      },
-      {
-        "id": 3,
-        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
-      }
-    ]
-  },
-  "video": {
-    "payload-types": [
-      {
-        "id": 100,
-        "parameters": {},
-        "rtcp-fbs": [
-          {
-            "type": "goog-remb"
-          },
-          {
-            "type": "nack"
-          },
-          {
-            "type": "nack",
-            "subtype": "pli"
-          }
-        ],
-        "name": "VP8",
-        "clockrate": "90000"
-      },
-      {
-        "id": 96,
-        "parameters": {
-          "apt": "100"
+    "bundle-transport": {
+        "dtls": {
+            "setup": "actpass",
+            "type": "sha-256",
+            "hash": String
         },
-        "rtcp-fbs": [],
-        "name": "rtx",
-        "clockrate": "90000"
-      }
-    ],
-    "ssrcs": [
+        "ice": {
+            "ufrag": String,
+            "pwd": String,
+            "candidates": [
+                {
+                    "foundation": String,
+                    "component": Integer,
+                    "protocol": String,
+                    "priority": Long,
+                    "ip": String,
+                    "port": Integer,
+                    "type": String,
+                    "generation": Integer,
+                    "network": Integer
+                }
+            ]
+        }
+    },
+    "audio": {
+        "payload-type": {
+            "id": 111,
+            "parameters": {
+                "minptime": "10",
+                "useinbandfec": "1"
+            },
+            "rtcp-fbs": [],
+            "name": "opus",
+            "clockrate": "48000",
+            "channels": "2"
+        },
+        "ssrcs": [
       String
-    ],
-    "rtp-hdrexts": [
-      {
-        "id": 3,
-        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
-      },
-      {
-        "id": 4,
-        "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
-      }
-    ]
-  },
-  "data": {
-    "port": 5000
-  }
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 1,
+                "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
+            },
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            }
+        ]
+    },
+    "video": {
+        "payload-types": [
+            {
+                "id": 100,
+                "parameters": {},
+                "rtcp-fbs": [
+                    {
+                        "type": "goog-remb"
+                    },
+                    {
+                        "type": "nack"
+                    },
+                    {
+                        "type": "nack",
+                        "subtype": "pli"
+                    }
+                ],
+                "name": "VP8",
+                "clockrate": "90000"
+            },
+            {
+                "id": 96,
+                "parameters": {
+                    "apt": "100"
+                },
+                "rtcp-fbs": [],
+                "name": "rtx",
+                "clockrate": "90000"
+            }
+        ],
+        "ssrcs": [
+      String
+        ],
+        "ssrc-groups": [
+            {
+                "ssrcs": [
+                    String
+                ],
+                "semantics": [
+                    "FID"|"SIM"
+                ]
+            }
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            },
+            {
+                "id": 4,
+                "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
+            }
+        ]
+    },
+    "data": {
+        "port": 5000
+    }
 }
+
 </pre></table>
 
 
