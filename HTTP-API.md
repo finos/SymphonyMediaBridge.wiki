@@ -407,5 +407,39 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
 </table>
 
 ## Allocate barbell leg (DRAFT)
+A 2-way barbell leg can be setup between two SMBs. This can be used to create larger conference or multi location conference to facilitate lower delay on average. There is an allocation step, and a configuration step in the same manner as for channels.
 
 
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Allocate a {barbell port} in the conference {conferenceId}.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /barbell/{conferenceId}/{barbellId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "allocate",
+    "bundle-transport": {
+      "ice-controlling": Boolean
+    }
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+        </td>
+    </tr>    
+</table>
