@@ -438,9 +438,8 @@ A 2-way barbell leg can be setup between two SMBs. This can be used to create la
     </tr>
     <tr>
         <td>Response</td>
-        <td>
-            200 OK</td>
-<td><pre>
+        <td>200 OK</td></tr>
+<tr><td><pre>
 {
   "bundle-transport": {
     "dtls": {
@@ -540,6 +539,5 @@ A 2-way barbell leg can be setup between two SMBs. This can be used to create la
     "port": 5000
   }
 }
-</pre></td>
-    </tr>    
+</pre></td></tr>    
 </table>
