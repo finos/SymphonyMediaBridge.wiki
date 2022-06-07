@@ -405,3 +405,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         </td>
     </tr>    
 </table>
+
+## Allocate barbell leg (DRAFT)
+
+
