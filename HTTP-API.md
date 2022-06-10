@@ -552,7 +552,38 @@ There is a small difference between endpoint allocation when it comes to video. 
 
 </pre></table>
 
-
+## Remove Barbell
+<table>
+ <tr>
+        <td>Description</td>
+        <td>
+            <p>Allocate a {barbell port} in the conference {conferenceId}.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>POST /barbell/{conferenceId}/{barbellId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Request body</td>
+        <td>
+            <pre>
+{
+    "action": "allocate",
+    "bundle-transport": {
+      "ice-controlling": Boolean
+    }
+}
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>200 OK</td>
+    </tr>
+</table>
 ## Configure barbell
 
 <table>
