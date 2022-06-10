@@ -557,26 +557,13 @@ There is a small difference between endpoint allocation when it comes to video. 
  <tr>
         <td>Description</td>
         <td>
-            <p>Allocate a {barbell port} in the conference {conferenceId}.</p>
+            <p>Remove {barbellId} from the conference {conferenceId}.</p>
         </td>
     </tr>
     <tr>
         <td>Resource</td>
         <td>
-            <p>POST /barbell/{conferenceId}/{barbellId}</p>
-        </td>
-    </tr>
-    <tr>
-        <td>Request body</td>
-        <td>
-            <pre>
-{
-    "action": "allocate",
-    "bundle-transport": {
-      "ice-controlling": Boolean
-    }
-}
-            </pre>
+            <p>DELETE /barbell/{conferenceId}/{barbellId}</p>
         </td>
     </tr>
     <tr>
