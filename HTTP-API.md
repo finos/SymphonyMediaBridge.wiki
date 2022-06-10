@@ -571,6 +571,7 @@ There is a small difference between endpoint allocation when it comes to video. 
         <td>200 OK</td>
     </tr>
 </table>
+
 ## Configure barbell
 
 <table>
