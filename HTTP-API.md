@@ -115,8 +115,8 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
       },
       "rtcp-fbs": [],
       "name": "opus",
-      "clockrate": "48000",
-      "channels": "2"
+      "clockrate": 48000,
+      "channels": 2
     },
     "ssrcs": [
       String
@@ -150,7 +150,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
           }
         ],
         "name": "VP8",
-        "clockrate": "90000"
+        "clockrate": 90000
       },
       {
         "id": 96,
@@ -159,7 +159,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         },
         "rtcp-fbs": [],
         "name": "rtx",
-        "clockrate": "90000"
+        "clockrate": 90000
       }
     ],
     "ssrcs": [
@@ -239,8 +239,8 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
             },
             "rtcp-fbs": [],
             "name": "opus",
-            "clockrate": "48000",
-            "channels": "2"
+            "clockrate": 48000,
+            "channels": 2
         },
         "ssrcs": [
             String
@@ -274,7 +274,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                     }
                 ],
                 "name": "VP8",
-                "clockrate": "90000"
+                "clockrate": 90000
             },
             {
                 "id": 96,
@@ -283,7 +283,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                 },
                 "rtcp-fbs": [],
                 "name": "rtx",
-                "clockrate": "90000"
+                "clockrate": 90000
             }
         ],
         "ssrcs": [
