@@ -14,6 +14,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 
 # Structure
 * Let clang format the code according to format file
+* Use proximity principle for related and dependant methods and types
 * Break down code blocks into well named smaller methods that will tell the reader what the code does
 * Break down complex conditions and store in temporary bool variables that convey meaning and tells reader what is being decided or calculated
 * Avoid automatic type conversions and declare single parameter constructors as explicit
@@ -21,6 +22,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Do not override or define operators except for -> and +,-,* for certain types
 * Use lambdas with discretion. They can be powerful and make code more redable, but sometimes a plain loop may be more clear.
 * Provide begin, end, on datastructures to facilitate iteration with for(a : data), if meaningful.
+* Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
 
 # Synchronization
 SMB has a separation between real time code and API level code. MixerManager and API execution is normal code and the rest is not. The Workerthreads behind the job manager are considered real time critical, as is engine thread and ePoll thread.
