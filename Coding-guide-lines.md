@@ -16,4 +16,10 @@
 * Break down complex conditions and store in temporary bool variables that convey meaning and tells reader what is being decided or calculated
 * Avoid automatic type conversions and declare single parameter constructors as explicit
 * Use auto when possible for local variables if it reduces use of long type names or templates
+* Do not override or define operators except for -> and +,-,* for certain types
 
+# Synchronization
+SMB has a separation between real time code and API level code. MixerManager and API execution is normal code and the rest is not. The Workerthreads behind the job manager are considered real time critical, as is engine thread and ePoll thread.
+* Mutexes are only allowed in API level code. 
+* Memory allocation is only allowed in API level
+* Execution in the real time code must rely on the wait free queues and serializing jobs to proper job queue to facilitate serialization of operations and synchronization.
