@@ -1,3 +1,5 @@
+Keep it simple. Prefer simple, elegant solution. Performance sensitive code usually has an elegant solution too, if you look for it.
+
 # Decoration
 * Use camel case always.
 * Class / type names start with capital letter
@@ -17,6 +19,8 @@
 * Avoid automatic type conversions and declare single parameter constructors as explicit
 * Use auto when possible for local variables if it reduces use of long type names or templates
 * Do not override or define operators except for -> and +,-,* for certain types
+* Use lambdas with discretion. They can be powerful and make code more redable, but sometimes a plain loop may be more clear.
+* Provide begin, end, on datastructures to facilitate iteration with for(a : data), if meaningful.
 
 # Synchronization
 SMB has a separation between real time code and API level code. MixerManager and API execution is normal code and the rest is not. The Workerthreads behind the job manager are considered real time critical, as is engine thread and ePoll thread.
