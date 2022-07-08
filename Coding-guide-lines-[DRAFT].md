@@ -15,6 +15,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 # Structure
 * Let clang format the code according to format file
 * Use proximity principle for related and dependant methods and types
+* Group related member variables into sub structs to clarify semantics and reduce code in main class constructor.
 * Break down code blocks into well named smaller methods that will tell the reader what the code does
 * Break down complex conditions and store in temporary bool variables that convey meaning and tells reader what is being decided or calculated
 * Avoid automatic type conversions and declare single parameter constructors as explicit
