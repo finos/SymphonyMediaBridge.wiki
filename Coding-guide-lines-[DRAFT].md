@@ -31,3 +31,8 @@ SMB separates between real time code and API level code. MixerManager thread and
 * Memory allocation is only allowed at API level
 * Execution in the real time code must rely on the wait free queues and serializing jobs to proper job queue to facilitate serialization of operations and synchronization.
 * Exceptions are not allowed in real time contexts. You cannot use STL methods that may throw exceptions at RT level. Exceptions are allowed at API level.
+
+#Logging
+* **error**, **warn **levels means unrecoverable problem, recoverable problem
+* **info ** is for events that happen about once every call and are of significant importance
+* **debug**, are the rest. Even at this level do not spam.
