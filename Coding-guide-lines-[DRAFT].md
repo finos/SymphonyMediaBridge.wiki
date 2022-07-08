@@ -25,7 +25,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
 
 # Synchronization
-SMB has a separation between real time code and API level code. MixerManager and API execution is normal code and the rest is not. The Workerthreads behind the job manager are considered real time critical, as is engine thread and ePoll thread.
-* Mutexes are only allowed in API level code. 
-* Memory allocation is only allowed in API level
+SMB separates between real time code and API level code. MixerManager thread and http server threads are considered normal priority context. All other threads are considered real time. The engine thread is time critical and runs on elevated priority.
+* Mutexes are only allowed at API level code. 
+* Memory allocation is only allowed at API level
 * Execution in the real time code must rely on the wait free queues and serializing jobs to proper job queue to facilitate serialization of operations and synchronization.
