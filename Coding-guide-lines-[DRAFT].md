@@ -1,6 +1,7 @@
 Keep it simple. Prefer simple, elegant solution. Performance sensitive code usually has an elegant solution too, if you look for it.
 
 # Decoration
+
 * Use camel case always.
 * Class / type names start with capital letter
 * Prefer constants in capital and snake case. MAX_INT
@@ -8,6 +9,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Omit _ prefix for public member variables, especially in passive structs as most code will use these directly and it improves readability of that code
 
 # Naming
+
 * Avoid abbreviations
 * Use as short names as possible but convey as much meaning as possible and be specific
 * Avoid generic meaningless names like DataInfo
@@ -26,6 +28,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
 
 # Threading
+
 SMB separates between real time code and API level code. MixerManager thread and http server threads are considered normal priority context. All other threads are considered real time. The engine thread is time critical and runs on elevated priority.
 * Mutexes are only allowed at API level code. 
 * Memory allocation is only allowed at API level
@@ -33,6 +36,7 @@ SMB separates between real time code and API level code. MixerManager thread and
 * Exceptions are not allowed in real time contexts. You cannot use STL methods that may throw exceptions at RT level. Exceptions are allowed at API level.
 
 #Logging
+
 Do not spam
 * **error**, **warn** levels means unrecoverable problem, recoverable problem
 * **info** is for events that happen about once every call and are of significant importance
