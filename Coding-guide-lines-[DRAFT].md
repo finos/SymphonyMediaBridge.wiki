@@ -24,8 +24,9 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Provide begin, end, on datastructures to facilitate iteration with for(a : data), if meaningful.
 * Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
 
-# Synchronization
+# Threading
 SMB separates between real time code and API level code. MixerManager thread and http server threads are considered normal priority context. All other threads are considered real time. The engine thread is time critical and runs on elevated priority.
 * Mutexes are only allowed at API level code. 
 * Memory allocation is only allowed at API level
 * Execution in the real time code must rely on the wait free queues and serializing jobs to proper job queue to facilitate serialization of operations and synchronization.
+* Exceptions are not allowed in real time contexts. You cannot use STL methods that may throw exceptions at RT level. Exceptions are allowed at API level.
