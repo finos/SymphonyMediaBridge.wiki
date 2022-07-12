@@ -24,6 +24,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Use lambdas with discretion. They can be powerful and make code more redable, but sometimes a plain loop may be more clear.
 * Provide begin, end, on datastructures to facilitate iteration with for(a : data), if meaningful.
 * Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
+* Always use {} for block after branch like if, while, etc. Even if it is a single line.
 
 # Threading
 SMB separates between real time code and API level code. MixerManager thread and http server threads are considered normal priority context. All other threads are considered real time. The engine thread is time critical and runs on elevated priority.
