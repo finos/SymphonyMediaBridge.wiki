@@ -709,4 +709,69 @@ There is a small difference between endpoint allocation when it comes to video. 
     </tr>    
 </table>
 
+## Get Conference Info
+
+<table>
+    <tr>
+        <td>Description</td>
+        <td>
+            <p>Retrieves the list of participants' endpoints in the conference {conferenceId}. Responds with basic information for each endpoint, such as: presense of audio and video streams, "Active Speaker" flag, use of recording, whether bundled transport is in use, ICE and DTLS status.</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Resource</td>
+        <td>
+            <p>GET /conferences/{conferenceId}</p>
+        </td>
+    </tr>
+    <tr>
+        <td>Response</td>
+        <td>
+            200 OK
+            <pre>
+[
+    {
+        "dtlsState": "CONNECTED",
+        "hasAudio": true,
+        "hasVideo": true,
+        "iceState": "CONNECTED",
+        "id": "c201f06c-4175-2f69-f342-0000f7588542",
+        "isActiveSpeaker": true,
+        "isBundled": true,
+        "isRecording": false
+    },
+    {
+        ...
+    },
+    ...
+]
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>DTLS States</td>
+        <td>
+            <pre>
+- "IDLE"
+- "READY"
+- "CONNECTING"
+- "CONNECTED"
+- "FAILED"
+            </pre>
+        </td>
+    </tr>
+    <tr>
+        <td>ICE States</td>
+        <td>
+            <pre>
+- "IDLE"
+- "GATHERING"
+- "READY"
+- "CONNECTING"
+- "CONNECTED"
+- "FAILED"
+            </pre>
+        </td>
+    </tr>
+</table>
 </table>
