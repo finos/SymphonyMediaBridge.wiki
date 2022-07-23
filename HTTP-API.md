@@ -529,9 +529,7 @@ There is a small difference between endpoint allocation when it comes to video. 
                 "ssrcs": [
                     String
                 ],
-                "semantics": [
-                    "FID"|"SIM"
-                ]
+                "semantics": "FID"|"SIM"
             }
         ],
         "rtp-hdrexts": [
