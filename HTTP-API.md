@@ -526,10 +526,12 @@ There is a small difference between endpoint allocation when it comes to video. 
         ],
         "ssrc-groups": [
             {
-                "ssrcs": [
+                "simulcast": [
                     String
                 ],
-                "semantics": "FID"|"SIM"
+                "feedback": [
+                    String
+                ]
             }
         ],
         "rtp-hdrexts": [
@@ -675,11 +677,13 @@ There is a small difference between endpoint allocation when it comes to video. 
             String
         ],
         "ssrc-groups": [
-            {
-                "ssrcs": [
+             {
+                "simulcast": [
                     String
                 ],
-                "semantics": ["FID"|"SIM"]
+                "feedback": [
+                    String
+                ]
             }
         ],
         "rtp-hdrexts": [
