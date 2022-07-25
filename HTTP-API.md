@@ -165,6 +165,10 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
     "ssrcs": [
       String
     ],
+    "ssrc-attributes": {
+        "ssrcs":[],
+        "content" : "slides"
+    },
     "rtp-hdrexts": [
       {
         "id": 3,
@@ -297,6 +301,10 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                 "semantics": "FID"|"SIM"
             }
         ],
+        "ssrc-attributes": {
+        "ssrcs":[],
+        "content" : "slides"
+        },
         "rtp-hdrexts": [
             {
                 "id": 3,
@@ -357,9 +365,13 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                 "ssrcs": [
                     String
                 ],
-                "semantics": ("FID"|"SIM")
+                "semantics": "FID"|"SIM"
             }
-        ]
+        ],
+        "ssrc-attributes": {
+        "ssrcs":[],
+        "content" : "slides"
+        }
     }
 }
             </pre>
