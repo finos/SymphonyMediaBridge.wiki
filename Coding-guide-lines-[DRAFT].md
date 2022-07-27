@@ -24,7 +24,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Use lambdas with discretion. They can be powerful and make code more readable, but sometimes a plain loop may be more clear.
 * Provide begin, end, on datastructures to facilitate iteration with for(a : data), if meaningful.
 * Declare variables close usage and late. Static variables in functions can be an alternative to global, or class global variables.
-* Always use {} for block after branch like if, while, etc. Even if it is a single line.
+* Always use {} for block after branch like if, while, for, etc. Even if it is a single line.
 * Use forward declaration in header files instead of includes, whenever possible.
 * Use & parameter in preference to *. Use only * if there is a need for passing a nullptr, passing ownership.
 
