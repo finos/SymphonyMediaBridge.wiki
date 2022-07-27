@@ -4,8 +4,9 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Use camel case always.
 * Class / type names start with upper case, everything else starts with lower case
 * Prefer constants in capital and snake case. MAX_INT
-* Use _ before private member variables
-* Omit _ prefix for public member variables, especially in passive structs as most code will use these directly and it improves readability of that code
+* Prefix private member variables with _
+* Do NOT prefix public member variables, especially in passive structs as most code will use these directly and it improves readability of that code
+* Do NOT use type prefixes like i, sz, u, p.
 
 # Naming
 * Avoid abbreviations
