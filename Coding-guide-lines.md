@@ -2,6 +2,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 
 # Decoration
 * Use camel case always.
+* namespaces in lower case only. Nest them on words.
 * Class / type names start with upper case, everything else starts with lower case
 * Prefer constants in capital and snake case. MAX_INT
 * Prefix private member variables with _
