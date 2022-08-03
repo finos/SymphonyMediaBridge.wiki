@@ -29,6 +29,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Always use {} for block after branch like if, while, for, etc. Even if it is a single line.
 * Use forward declaration in header files instead of includes, whenever possible.
 * Use & parameter in preference to *. Use only * if there is a need for passing a nullptr, passing ownership.
+* Enclose rhs in braces in assignment if it contains equality operators. Eg. v = (a == b ? d:e) and b = (t == 5).
 
 # Threading
 SMB separates between real time code and API level code. MixerManager thread and http server threads are considered normal priority context. All other threads are considered real time. The engine thread is time critical and runs on elevated priority.
