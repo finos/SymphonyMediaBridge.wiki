@@ -684,17 +684,16 @@ There is a small difference between endpoint allocation when it comes to video. 
                 "clockrate": "90000"
             }
         ],
-        "ssrcs": [
-            String
-        ],
-        "ssrc-groups": [
-             {
-                "simulcast": [
-                    String
+        "streams": [
+            {
+                "sources": [
+                    {
+                        "main": 1234,
+                        "feedback": 4321
+                    }
                 ],
-                "feedback": [
-                    String
-                ]
+                "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
+                "content": "video|slides|local"
             }
         ],
         "rtp-hdrexts": [
