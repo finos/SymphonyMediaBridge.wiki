@@ -296,21 +296,18 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                 "clockrate": 90000
             }
         ],
-        "ssrcs": [
-            String
-        ],
-        "ssrc-groups": [
+         "streams": [
             {
-                "ssrcs": [
-                    String
+                "sources": [
+                    {
+                        "main": 1234,
+                        "feedback": 4321
+                    }
                 ],
-                "semantics": "FID"|"SIM"
+                "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
+                "content": "video|slides|local"
             }
         ],
-        "ssrc-attributes": {
-        "ssrcs":[],
-        "content" : "slides"
-        },
         "rtp-hdrexts": [
             {
                 "id": 3,
@@ -363,21 +360,18 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         ]
     },
     "video": {
-        "ssrcs": [
-            String
-        ],
-        "ssrc-groups": [
+         "streams": [
             {
-                "ssrcs": [
-                    String
+                "sources": [
+                    {
+                        "main": 1234,
+                        "feedback": 4321
+                    }
                 ],
-                "semantics": "FID"|"SIM"
+                "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
+                "content": "video|slides|local"
             }
         ],
-        "ssrc-attributes": {
-        "ssrcs":[],
-        "content" : "slides"
-        }
     }
 }
             </pre>
@@ -539,17 +533,16 @@ There is a small difference between endpoint allocation when it comes to video. 
                 "clockrate": "90000"
             }
         ],
-        "ssrcs": [
-      String
-        ],
-        "ssrc-groups": [
+        "streams": [
             {
-                "simulcast": [
-                    String
+                "sources": [
+                    {
+                        "main": 1234,
+                        "feedback": 4321
+                    }
                 ],
-                "feedback": [
-                    String
-                ]
+                "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
+                "content": "video|slides|local"
             }
         ],
         "rtp-hdrexts": [
