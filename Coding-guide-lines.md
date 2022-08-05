@@ -16,7 +16,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 
 # Comments
 **Let the code speak for itself**.
-Code comments is a sign of failure to clearly express in code what the computer is supposed to do. It is also a risk that the code actually does not do what you intend if you cannot read it as is.
+Code comments is a sign of failure to clearly express in code what the computer is supposed to do. If you have to chatter through the code what each line is doing, there is something wrong with the code. It breaks up the readers focus on the code and may even mislead the reader to belive the code does what the comment says, not what the code actually does. It is a risk that the code actually does not do what you intend if you cannot read it as is.
 Before you place a comment, ask yourself if you have done everything you can to name variables and methods well, breaking down the problem into smaller, well named methods. Usually, the code speaks for itself and becomes much more readable once you have done that.
 
 That said, code comments can be necessary to give hints about unexpected meaning or behaviour that is internal or external to the code. Preferrably place those comments above the class or method as to keep it out of the readers eyes when reading the code. As a last resort, place the comment in the code.
