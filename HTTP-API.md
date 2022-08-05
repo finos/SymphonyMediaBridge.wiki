@@ -82,108 +82,114 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
             200 OK
             <pre>
 {
-  "bundle-transport": {
-    "dtls": {
-      "setup": "actpass",
-      "type": "sha-256",
-      "hash": String
-    },
-    "ice": {
-      "ufrag": String,
-      "pwd": String,
-      "candidates": [
-        {
-          "foundation": String,
-          "component": Integer,
-          "protocol": String,
-          "priority": Long,
-          "ip": String,
-          "port": Integer,
-          "type": String,
-          "generation": Integer,
-          "network": Integer
-        }
-      ]
-    }
-  },
-  "audio": {
-    "payload-type": {
-      "id": 111,
-      "parameters": {
-        "minptime": "10",
-        "useinbandfec": "1"
-      },
-      "rtcp-fbs": [],
-      "name": "opus",
-      "clockrate": 48000,
-      "channels": 2
-    },
-    "ssrcs": [
-      String
-    ],
-    "rtp-hdrexts": [
-      {
-        "id": 1,
-        "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
-      },
-      {
-        "id": 3,
-        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
-      }
-    ]
-  },
-  "video": {
-    "payload-types": [
-      {
-        "id": 100,
-        "parameters": {},
-        "rtcp-fbs": [
-          {
-            "type": "goog-remb"
-          },
-          {
-            "type": "nack"
-          },
-          {
-            "type": "nack",
-            "subtype": "pli"
-          }
-        ],
-        "name": "VP8",
-        "clockrate": 90000
-      },
-      {
-        "id": 96,
-        "parameters": {
-          "apt": "100"
+    "bundle-transport": {
+        "dtls": {
+            "setup": "actpass",
+            "type": "sha-256",
+            "hash": String
         },
-        "rtcp-fbs": [],
-        "name": "rtx",
-        "clockrate": 90000
-      }
-    ],
-    "ssrcs": [
-      String
-    ],
-    "ssrc-attributes": {
-        "ssrcs":[],
-        "content" : "slides"
+        "ice": {
+            "ufrag": String,
+            "pwd": String,
+            "candidates": [
+                {
+                    "foundation": String,
+                    "component": Integer,
+                    "protocol": String,
+                    "priority": Long,
+                    "ip": String,
+                    "port": Integer,
+                    "type": String,
+                    "generation": Integer,
+                    "network": Integer
+                }
+            ]
+        }
     },
-    "rtp-hdrexts": [
-      {
-        "id": 3,
-        "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
-      },
-      {
-        "id": 4,
-        "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
-      }
-    ]
-  },
-  "data": {
-    "port": 5000
-  }
+    "audio": {
+        "payload-type": {
+            "id": 111,
+            "parameters": {
+                "minptime": "10",
+                "useinbandfec": "1"
+            },
+            "rtcp-fbs": [],
+            "name": "opus",
+            "clockrate": "48000",
+            "channels": "2"
+        },
+        "ssrcs": [
+      String
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 1,
+                "uri": "urn:ietf:params:rtp-hdrext:ssrc-audio-level"
+            },
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            }
+        ]
+    },
+    "video": {
+        "payload-types": [
+            {
+                "id": 100,
+                "parameters": {},
+                "rtcp-fbs": [
+                    {
+                        "type": "goog-remb"
+                    },
+                    {
+                        "type": "nack"
+                    },
+                    {
+                        "type": "nack",
+                        "subtype": "pli"
+                    }
+                ],
+                "name": "VP8",
+                "clockrate": "90000"
+            },
+            {
+                "id": 96,
+                "parameters": {
+                    "apt": "100"
+                },
+                "rtcp-fbs": [],
+                "name": "rtx",
+                "clockrate": "90000"
+            }
+        ],
+        "streams": [
+            {
+                "sources": [
+                    {
+                        "main": 1234,
+                        "feedback": 4321
+                    }
+                ],
+                "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
+                "content": "video|slides|local"
+            }
+        ],
+        "rtp-hdrexts": [
+            {
+                "id": 3,
+                "uri": "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
+            },
+            {
+                "id": 4,
+                "uri": "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
+            }
+        ]
+    },
+    "data": {
+        "port": 5000
+    }
 }
+
             </pre>
         </td>
     </tr>    
