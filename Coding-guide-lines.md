@@ -14,7 +14,7 @@ Keep it simple. Prefer simple, elegant solution. Performance sensitive code usua
 * Use as short names as possible but convey as much meaning as possible and be specific
 * Avoid generic meaningless names like DataInfo
 
-#Comments
+# Comments
 **Let the code speak for itself** 
 Code comments is a sign of failure to clearly express in code what the computer is supposed to do. It is also a risk that the code actually does not do what you intend if you cannot read it as is.
 Before you place a comment, ask yourself if you have done everything you can to name variables and methods well, breaking down the problem into smaller, well named methods. Usually, the code speaks for itself and becomes much more readable once you have done that.
