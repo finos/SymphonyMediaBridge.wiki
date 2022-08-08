@@ -748,7 +748,7 @@ There is a small difference between endpoint allocation when it comes to video. 
         "id": string <Endpoint ID>,
         "isActiveTalker": bool,
         "isDominantSpeaker": bool,
-        "ActiveTalker": <optional, present only when 'isActiveTalker' is 'true'>
+        "ActiveTalker": optional, present only when 'isActiveTalker' is 'true'
         {
             "noiseLevel": integer <Noise Level in dB>
             "ptt": bool <is Push-To-Talk pressed>
