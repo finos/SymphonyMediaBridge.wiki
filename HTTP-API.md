@@ -743,14 +743,17 @@ There is a small difference between endpoint allocation when it comes to video. 
             <pre>
 [
     {
-        "dtlsState": "CONNECTED",
-        "hasAudio": true,
-        "hasVideo": true,
-        "iceState": "CONNECTED",
-        "id": "c201f06c-4175-2f69-f342-0000f7588542",
-        "isActiveSpeaker": true,
-        "isBundled": true,
-        "isRecording": false
+        "dtlsState": string <DTLS State>,
+        "iceState": string <ICE State>,
+        "id": string <Endpoint ID>,
+        "isActiveTalker": bool,
+        "isDominantSpeaker": bool,
+        "ActiveTalker": <optional, present only when 'isActiveTalker' is 'true'>
+        {
+            "noiseLevel": integer <Noise Level in dB>
+            "ptt": bool <is Push-To-Talk pressed>
+            "score": integer <signal level in dB, discounted with time>
+        }
     },
     {
         ...
