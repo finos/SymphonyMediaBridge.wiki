@@ -115,11 +115,11 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
             },
             "rtcp-fbs": [],
             "name": "opus",
-            "clockrate": "48000",
-            "channels": "2"
+            "clockrate": 48000,
+            "channels": 2
         },
         "ssrcs": [
-      String
+      Integer
         ],
         "rtp-hdrexts": [
             {
@@ -150,7 +150,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                     }
                 ],
                 "name": "VP8",
-                "clockrate": "90000"
+                "clockrate": 90000
             },
             {
                 "id": 96,
@@ -159,15 +159,15 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
                 },
                 "rtcp-fbs": [],
                 "name": "rtx",
-                "clockrate": "90000"
+                "clockrate": 90000
             }
         ],
         "streams": [
             {
                 "sources": [
                     {
-                        "main": 1234,
-                        "feedback": 4321
+                        "main": Integer,
+                        "feedback": Integer
                     }
                 ],
                 "id": "Nuxr31v1qPvNIGkNDBvEar2FX298cQHO6jmi",
@@ -253,7 +253,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
             "channels": 2
         },
         "ssrcs": [
-            String
+            Integer
         ],
         "rtp-hdrexts": [
             {
@@ -486,11 +486,11 @@ There is a small difference between endpoint allocation when it comes to video. 
             },
             "rtcp-fbs": [],
             "name": "opus",
-            "clockrate": "48000",
-            "channels": "2"
+            "clockrate": 48000,
+            "channels": 2
         },
         "ssrcs": [
-      String
+      Integer
         ],
         "rtp-hdrexts": [
             {
@@ -521,7 +521,7 @@ There is a small difference between endpoint allocation when it comes to video. 
                     }
                 ],
                 "name": "VP8",
-                "clockrate": "90000"
+                "clockrate": 90000
             },
             {
                 "id": 96,
@@ -530,7 +530,7 @@ There is a small difference between endpoint allocation when it comes to video. 
                 },
                 "rtcp-fbs": [],
                 "name": "rtx",
-                "clockrate": "90000"
+                "clockrate": 90000
             }
         ],
         "streams": [
@@ -637,11 +637,11 @@ There is a small difference between endpoint allocation when it comes to video. 
             },
             "rtcp-fbs": [],
             "name": "opus",
-            "clockrate": "48000",
-            "channels": "2"
+            "clockrate": 48000,
+            "channels": 2
         },
         "ssrcs": [
-            String
+            Integer
         ],
         "rtp-hdrexts": [
             {
@@ -672,7 +672,7 @@ There is a small difference between endpoint allocation when it comes to video. 
                     }
                 ],
                 "name": "VP8",
-                "clockrate": "90000"
+                "clockrate": 90000
             },
             {
                 "id": 96,
@@ -681,7 +681,7 @@ There is a small difference between endpoint allocation when it comes to video. 
                 },
                 "rtcp-fbs": [],
                 "name": "rtx",
-                "clockrate": "90000"
+                "clockrate": 90000
             }
         ],
         "streams": [
