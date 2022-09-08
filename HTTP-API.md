@@ -408,7 +408,7 @@ Preferrably, post a DELETE request for the end point id.
         </td>
     </tr>    
 </table>
-or use POST and expire
+or use POST expire
 <table>
     <tr>
         <td>Description</td>
