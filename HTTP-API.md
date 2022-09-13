@@ -45,6 +45,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         <td>Description</td>
         <td>
             <p>Allocate a new endpoint with endpoint id {endpointId} in the conference {conferenceId}. Responds with information used to construct an SDP offer.</p>
+<p>The idleTimeout is optional timeout in seconds. If no packets have been received during this period, the endpoint will be removed.</p>
         </td>
     </tr>
     <tr>
@@ -71,7 +72,8 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
       "relay-type": "forwarder"
     },
     "data": {
-    }
+    },
+    "idleTimeout": <90>
 }
             </pre>
         </td>
