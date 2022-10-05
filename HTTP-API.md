@@ -20,7 +20,8 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         <td>
             <pre>
 {
-    "last-n": Integer
+    "last-n": Integer,
+    "private-port": Boolean
 }
             </pre>
         </td>
