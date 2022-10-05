@@ -7,6 +7,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         <td>Description</td>
         <td>
             <p>Allocate a new conference resource, responds with conference id for the allocated resource.</p>
+            <p>Normally, SMB will use a shared UDP port for all conferences that all clients connect to. It will then demultiplex using ICE ufrag and source IP:port. By setting private-port to true, conference will allocate its own port for the conference. All clients will connect to that port instead, for this conference. 
         </td>
     </tr>
     <tr>
