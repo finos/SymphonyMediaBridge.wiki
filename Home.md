@@ -5,6 +5,8 @@ SMB performs a number of expected and necessary tasks of an SFU and to some exte
 * Accurate, efficient and reliable bandwidth estimation for client uplinks to serve people working on limited networks.
 * Fairly clever client downlink bandwith estimation that is used to control meeting video and screen share quality enabling people at lower bandwidth to participate in the meeting.
 * Highly efficient internal load balancing using a few wait-free concurrent data structures.
+* Neighbour support where participants in same acoustic group will not hear each other. Avoids acoustic double talk.
+* Connecting multiple SFUs together to create larger meetings, region based meetings, lower latency on average.
 
 ## Allocating and configuring resources
 
