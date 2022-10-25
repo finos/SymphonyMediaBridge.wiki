@@ -325,8 +325,11 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
     },
     "data": {
         "port": 5000
-    }
-}            </pre>
+    },
+    "neighbours":{
+        "groups":["group1","12345"]
+    }           
+} </pre>
         </td>
     </tr>
     <tr>
