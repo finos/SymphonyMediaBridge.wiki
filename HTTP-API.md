@@ -48,6 +48,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
         <td>
             <p>Allocate a new endpoint with endpoint id {endpointId} in the conference {conferenceId}. Responds with information used to construct an SDP offer.</p>
 <p>The idleTimeout is optional timeout in seconds. If no packets have been received during this period, the endpoint will be removed.</p>
+<p>Relay-type is how SMB will relay the incoming packets. For audio it may be mixed into 1 ssrc. It may be forwarded from the sender by preserving the original ssrc (forwarder). The preferred mode is ssrc-rewrite. SMB will then relay the packets by mapping the ssrcs to a fixed set of outbound ssrcs. This allows fewer ssrcs to be negotiated and will cause fewer streams to be forwarded. It also prevents re-negotiations that would otherwise happen when people join and leave the conference as ssrcs would be added and removed at that time. Clients are also likely to be limited in how many audio sinks and video sinks they can handle. With ssrc-rewrite the conference can be very large.</p>
         </td>
     </tr>
     <tr>
@@ -68,10 +69,10 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
       "dtls": Boolean
     },
     "audio": {
-      "relay-type": ["forwarder"|"mixed"]
+      "relay-type": ["forwarder"|"mixed | ssrc-rewrite"]
     },
     "video": {
-      "relay-type": "forwarder"
+      "relay-type": "forwarder | ssrc-rewrite"
     },
     "data": {
     },
