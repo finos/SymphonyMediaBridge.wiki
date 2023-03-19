@@ -753,7 +753,35 @@ There is a small difference between endpoint allocation when it comes to video. 
 </table>
 
 ## Get Conference Info
+### Get Conference List
+You can use the following url to get a json array of currently instantiated conferenceIds.
+<table><tr><td>Resource</td><td>GET /conferences</td></tr>
+<tr><td>Response</td><td><pre>
+["9465082961911005170","9465082961917344970"]
+</pre></td></tr>
+</table>
 
+### Get Users List
+Use this URL to retrieve a full list of conference ids and user ids in all conferences.
+<table>
+<tr><td>Resource</td><td>GET /conferences?brief</td></tr>
+<tr><td>Response</td><td>
+<pre>
+[
+   {
+      "id": "9465082961911005170",
+      "usercount": 3,
+      "users": [
+         "fc2bdae4-d490-5613-6055-00009dbc0e97",
+         "af3928b1-bfd5-3f7a-7e57-000011448e16",
+         "296098e6-f455-978b-283a-0000e806f078"
+      ]
+   }
+]
+</pre>
+</td></tr></table>
+
+### Get Detailed info
 <table>
     <tr>
         <td>Description</td>
