@@ -825,9 +825,37 @@ There is a small difference between endpoint allocation when it comes to video. 
 ## ICE probe endpoint
 ICE can be used to assess RTT to a mediabridge. For this purpose, there is a static ICE endpoint that can be used to measure RTT but cannot be used to establish media session. Use the following endpoint to get the info needed to setup such an ICE connection.
 <table>
-<td>Resource</td>
-<td>Response</td>
-<tr><td>GET /ice-candidates</td><td>
-{}
-</td></tr>
+<tr><td>Resource</td><td>GET /ice-candidates</td></tr>
+
+<tr><td>Response</td>
+<td> {
+    "candidates": [
+        {
+            "component": 1,
+            "foundation": "870038700640",
+            "generation": 0,
+            "ip": "10.0.1.90",
+            "network": 1,
+            "port": 10000,
+            "priority": 142541055,
+            "protocol": "udp",
+            "type": "host"
+        },
+        {
+            "component": 1,
+            "foundation": "535128690992",
+            "generation": 0,
+            "ip": "82.29.139.91",
+            "network": 1,
+            "port": 10000,
+            "priority": 142540799,
+            "protocol": "udp",
+            "type": "srflx"
+        }
+    ],
+    "pwd": "QKvUzTxXHaa4RqzS0QBLFGoJ",
+    "ufrag": "y2uBVS3RATC4Sd"
+}
+</td>
+</tr>
 </table>
