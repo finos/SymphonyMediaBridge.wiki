@@ -828,7 +828,8 @@ ICE can be used to assess RTT to a mediabridge. For this purpose, there is a sta
 <tr><td>Resource</td><td>GET /ice-candidates</td></tr>
 
 <tr><td>Response</td>
-<td> {
+<td><pre>
+{
     "candidates": [
         {
             "component": 1,
@@ -856,6 +857,6 @@ ICE can be used to assess RTT to a mediabridge. For this purpose, there is a sta
     "pwd": "QKvUzTxXHaa4RqzS0QBLFGoJ",
     "ufrag": "y2uBVS3RATC4Sd"
 }
-</td>
+</pre></td>
 </tr>
 </table>
