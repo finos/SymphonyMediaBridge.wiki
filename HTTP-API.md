@@ -2,7 +2,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
 <a href=https://github.com/finos/SymphonyMediaBridge/tree/master/doc/READMEapi.md>API description</a>
 
 
-DEPRECATED
+==API doc has MOVED to link above==
 ## Allocate conference
 
 <table>
