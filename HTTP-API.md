@@ -69,7 +69,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
       "dtls": Boolean
     },
     "audio": {
-      "relay-type": ["forwarder"|"mixed | ssrc-rewrite"]
+      "relay-type": ["forwarder | mixed | ssrc-rewrite"]
     },
     "video": {
       "relay-type": "forwarder | ssrc-rewrite"
@@ -223,7 +223,7 @@ Configuring SMB is done through a HTTP api on localhost port 8080. The port numb
     "action": "configure",
     "bundle-transport": {
         "dtls": {
-            "setup": ["active"|"passive"],
+            "setup": ["active | passive"],
             "type": String,
             "hash": String
         },
@@ -637,7 +637,7 @@ There is a small difference between endpoint allocation when it comes to video. 
     "action": "configure",
     "bundle-transport": {
         "dtls": {
-            "setup": ["active"|"passive"],
+            "setup": ["active | passive"],
             "type": String,
             "hash": String
         },
