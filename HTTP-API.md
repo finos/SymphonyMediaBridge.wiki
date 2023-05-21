@@ -1,5 +1,5 @@
 Configuring SMB is done through a HTTP api on localhost port 8080. The port number can be changed in the configuration file.
-<a href=https://github.com/finos/SymphonyMediaBridge/blob/master/README.md>API description</a>
+<a href=https://github.com/finos/SymphonyMediaBridge/tree/master/doc/READMEapi.md>API description</a>
 
 
 DEPRECATED
