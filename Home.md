@@ -42,6 +42,9 @@ The endpoint id of the audio stream currently considered as the most dominant sp
 
 ### PinnedEndpointsChanged (sent from a client to SMB)
 
+### EndpointMessage (sent from client to one or all clients)
+SMB can forward data channel messages from clients, and also broadcast message from a client. This is used to support intra-conference messaging.
+
 Used to communicate which video stream endpoint id the client wants to "pin". Pinning means the video stream for that endpoint id will be forwarded as high quality when simulcast is used.
 
 ## Video Simulcast
