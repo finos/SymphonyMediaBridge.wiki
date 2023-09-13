@@ -1,12 +1,12 @@
 ## Pivotal features
 SMB performs a number of expected and necessary tasks of an SFU and to some extent MCU. But there are a few things that deserve some attention.
 * Hybrid meetings with both SFU and MCU participants
-* Very large meeting support without reconfiguring clients repeatedly.
-* Accurate, efficient and reliable bandwidth estimation for client uplinks to serve people working on limited networks.
-* Fairly clever client downlink bandwith estimation that is used to control meeting video and screen share quality enabling people at lower bandwidth to participate in the meeting.
+* Very large meeting support without repeated signalling to already connected users.
+* Extremely large meeting support over several SMBs using barbelling.
+* Integrated accurate bandwidth estimation for both directions. This enables people on limited networks to participate in meeting without saturating the network.
+* Neighbour support where participants in the same acoustic group will not hear each other. Avoids acoustic double talk.
+* Geo routing support to find the closest SFU.
 * Highly efficient internal load balancing using a few wait-free concurrent data structures.
-* Neighbour support where participants in same acoustic group will not hear each other. Avoids acoustic double talk.
-* SFU clustering with inter-meeting connections to create larger meetings, region based meetings, lower latency on average.
 
 ## Allocating and configuring resources
 
