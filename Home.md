@@ -2,7 +2,7 @@
 SMB performs a number of expected and necessary tasks of an SFU and to some extent MCU. But there are a few things that deserve some attention.
 * Hybrid meetings with both SFU and MCU participants
 * Very large meeting support without repeated signalling to already connected users.
-* Extremely large meeting support over several SMBs using barbelling.
+* Extremely large meeting support over several SMBs using barbell connections, aka cascading.
 * Integrated accurate bandwidth estimation for both directions. This enables people on limited networks to participate in meeting without saturating the network.
 * Neighbour support where participants in the same acoustic group will not hear each other. Avoids acoustic double talk.
 * Geo routing support to find the closest SFU.
@@ -45,10 +45,10 @@ The endpoint id of the audio stream currently considered as the most dominant sp
 ### EndpointMessage (sent from client to one or all clients)
 SMB can forward data channel messages from clients, and also broadcast message from a client. This is used to support intra-conference messaging.
 
-Used to communicate which video stream endpoint id the client wants to "pin". Pinning means the video stream for that endpoint id will be forwarded as high quality when simulcast is used.
+This is used to communicate which video stream endpoint id the client wants to "pin". Pinning means the video stream for that endpoint id will be forwarded as high quality when simulcast is used.
 
 ## Video Simulcast
 
-SMB supports incoming Simulcast video streams from clients. The highest available quality layer will be forwarded for the pinned endpoint, and the lowest quality layer will be forwarded for all other endpoints. Currently only Simulcast with locally modified SDP and a SIM SSRC group is supported (SDP munging).
+SMB supports incoming Simulcast video streams from clients. The highest available quality layer will be forwarded for the pinned endpoint, and a lower quality layer will be forwarded for all other endpoints. Currently, only Simulcast with locally modified SDP and a SIM SSRC group is supported (SDP munging).
 
 
